@@ -1,24 +1,24 @@
 # SlotBook – Appointment Scheduling System
 
-##Project Overview
+## Project Overview
 SlotBook is a web-based appointment scheduling application developed using Java, JSP, Servlets, JDBC, and MySQL. It provides a platform for customers to book appointments with doctors and manage their bookings.
 
 The application supports three types of users: Customers, Doctors, and Admins. Each user has different access and functionalities based on their role.
 
-##Features
-###Customer
+## Features
+### Customer
 - Customer registration and login.
 - View available doctors and their specializations.
 - Book appointments by selecting a service, date, and time.
 - View personal appointment details and booking status.
 - Cancel pending appointments.
 
-###Doctor
+### Doctor
 - Doctor login.
 - View personal profile and availability details.
 - View appointments assigned to the logged-in doctor.
 
-###Admin
+### Admin
 - Admin login.
 - View all customer appointments.
 - Approve or reject pending appointment requests.
