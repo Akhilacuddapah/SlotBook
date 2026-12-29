@@ -61,12 +61,14 @@ SlotBook/
   CREATE DATABASE slotbook_db;
   USE slotbook_db;
 3. Create the following tables:
-   - `users`
-   - `providers`
-   - `appointments`
+* `users`
+* `providers`
+* `appointments`
 
- Users Table
+#### Users Table
 Stores customer and admin account details.
+
+```sql
 CREATE TABLE users (
     user_id INT PRIMARY KEY AUTO_INCREMENT,
     name VARCHAR(100) NOT NULL,
@@ -74,9 +76,12 @@ CREATE TABLE users (
     password VARCHAR(100) NOT NULL,
     role VARCHAR(20) DEFAULT 'CUSTOMER'
 );
+```
 
-Providers Table
+#### Providers Table
 Stores doctor details, specializations, availability, and login credentials.
+
+```sql
 CREATE TABLE providers (
     provider_id INT PRIMARY KEY AUTO_INCREMENT,
     name VARCHAR(100) NOT NULL,
@@ -86,9 +91,12 @@ CREATE TABLE providers (
     email VARCHAR(100) UNIQUE,
     password VARCHAR(100)
 );
+```
 
-Appointments Table
+#### Appointments Table
 Stores appointment details and maintains relationships with customers and doctors using foreign keys.
+
+```sql
 CREATE TABLE appointments (
     appointment_id INT PRIMARY KEY AUTO_INCREMENT,
     user_id INT NOT NULL,
@@ -97,13 +105,11 @@ CREATE TABLE appointments (
     appointment_date DATE NOT NULL,
     appointment_time TIME NOT NULL,
     status VARCHAR(20) DEFAULT 'PENDING',
-
-    FOREIGN KEY (user_id)
-        REFERENCES users(user_id),
-
-    FOREIGN KEY (provider_id)
-        REFERENCES providers(provider_id)
+    FOREIGN KEY (user_id) REFERENCES users(user_id),
+    FOREIGN KEY (provider_id) REFERENCES providers(provider_id)
 );
+```
+
 
 
 4. Add doctor and admin login details.
